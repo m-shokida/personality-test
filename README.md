@@ -22,7 +22,7 @@ Node.js 22 以降が必要です。
 
 ```sh
 npm install
-npm run dev       # 開発サーバー（http://localhost:5173/）
+npm run dev       # 開発サーバー（http://localhost:5173/personality-test/）
 ```
 
 | コマンド | 内容 |
@@ -34,17 +34,24 @@ npm run dev       # 開発サーバー（http://localhost:5173/）
 
 ## ビルドと公開
 
-```sh
-SITE_URL=https://example.com npm run build
-```
+GitHub Pages（https://m-shokida.github.io/personality-test/ ）で公開しています。
 
-`dist/` を静的ホスティングにそのまま置けば公開できます。
+- ふだんの作業は `develop` で行います。`develop` を `main` にマージして push すると、[.github/workflows/deploy.yml](.github/workflows/deploy.yml) がビルドして公開します。
+- GitHub のリポジトリ設定で、Settings → Pages → Source を「GitHub Actions」にしておく必要があります。
+- サイトは `/personality-test/` の下で動きます（[vite.config.ts](vite.config.ts) の `base`）。公開先のパスが変わったら、ここを直してください。ルーターのパスは、この値から自動で決まります（[src/basename.ts](src/basename.ts)）。
+
+手元でビルドするときは、次のようにします。
+
+```sh
+SITE_URL=https://m-shokida.github.io/personality-test npm run build
+npm run preview   # http://localhost:4173/personality-test/
+```
 
 - `npm run build` は、ふつうのビルドのあとにサーバー側の描画（SSR）用ビルドを作ります。それを使って、各ページの HTML を書き出します（[scripts/prerender.mjs](scripts/prerender.mjs)）。
   - 書き出すページは `/`、`/history`、`/about`、`/privacy` です。
   - 検索エンジンやリンクのプレビューは、JavaScript を動かさなくても中身とメタ情報を読めます。
+  - それ以外のパス用に、トップページと同じ中身の `404.html` も書き出します。GitHub Pages は、存在しないパスにこれを返します。
 - `SITE_URL` には、公開先の URL を入れます。正規 URL（canonical）、`og:url`、`og:image` に使います。指定しないと、この3つは出力されません。
-- 上の4ページ以外の URL は、トップページ（`index.html`）を返すようにホスティング側で設定してください。
 
 ### OGP 画像
 

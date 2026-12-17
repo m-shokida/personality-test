@@ -53,4 +53,9 @@ for (const page of Object.values(pages)) {
   console.log(`prerender: ${page.path} -> ${path.relative(process.cwd(), file)}`)
 }
 
+// GitHub Pages serves 404.html for any other path. The app sends unknown paths to the top page,
+// so the top page's HTML is the right fallback, and it hydrates without a mismatch.
+fs.copyFileSync(path.join(dist, 'index.html'), path.join(dist, '404.html'))
+console.log('prerender: fallback -> dist/404.html')
+
 fs.rmSync(ssrDir, { recursive: true, force: true })

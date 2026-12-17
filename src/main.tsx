@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import './index.css'
 import App from './App.tsx'
+import { basename } from './basename'
 import { removeLegacyData } from './progress'
 
 removeLegacyData()
@@ -10,7 +11,7 @@ removeLegacyData()
 const container = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <App />
     </BrowserRouter>
   </StrictMode>

@@ -5,14 +5,16 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import App from './App'
+import { basename } from './basename'
 import { pages, SITE_NAME } from './seo'
 
 export { pages, SITE_NAME }
 
+/** Renders a page; `url` is the app's own path (e.g. "/about"), without the base path. */
 export function render(url: string) {
   return renderToString(
     <StrictMode>
-      <StaticRouter location={url}>
+      <StaticRouter location={basename + url} basename={basename}>
         <App />
       </StaticRouter>
     </StrictMode>,
