@@ -1,1 +1,106 @@
-# personality-test
+# 性格検査トレーニング
+
+就活・転職の性格検査対策のための Web アプリです。116問に答えると、次のことがわかります。
+
+- 5つの性格（ビッグファイブ）が、採用担当にどう見えやすいか
+- 目立つ特徴を、面接でどう話せばよいか
+- 答えに食い違いがないか（回答の一貫性）
+- 極端な答えや「良く見せすぎ」がないか（答え方のクセ）
+
+サーバーはありません。採点はブラウザの中だけで行い、回答はどこにも送信しません。
+
+## 使っている技術
+
+- React 19、TypeScript 7、Vite 8
+- Tailwind CSS v4（`@tailwindcss/vite`）
+- React Router 7（ライブラリとして使用）
+- oxlint
+
+## はじめかた
+
+Node.js 22 以降が必要です。
+
+```sh
+npm install
+npm run dev       # 開発サーバー（http://localhost:5173/）
+```
+
+| コマンド | 内容 |
+|---|---|
+| `npm run dev` | 開発サーバーを起動します |
+| `npm run build` | 型チェック、本番ビルド、各ページの HTML の書き出しを行います |
+| `npm run preview` | ビルドしたものを手元で確認します |
+| `npm run lint` | oxlint でチェックします |
+
+## ビルドと公開
+
+```sh
+SITE_URL=https://example.com npm run build
+```
+
+`dist/` を静的ホスティングにそのまま置けば公開できます。
+
+- `npm run build` は、ふつうのビルドのあとにサーバー側の描画（SSR）用ビルドを作ります。それを使って、各ページの HTML を書き出します（[scripts/prerender.mjs](scripts/prerender.mjs)）。
+  - 書き出すページは `/`、`/history`、`/about`、`/privacy` です。
+  - 検索エンジンやリンクのプレビューは、JavaScript を動かさなくても中身とメタ情報を読めます。
+- `SITE_URL` には、公開先の URL を入れます。正規 URL（canonical）、`og:url`、`og:image` に使います。指定しないと、この3つは出力されません。
+- 上の4ページ以外の URL は、トップページ（`index.html`）を返すようにホスティング側で設定してください。
+
+### OGP 画像
+
+リンクのプレビュー画像 [public/og-image.png](public/og-image.png) は、スクリプトで作っています。文言を変えたら作り直してください。
+
+```sh
+node scripts/og-image.mjs [通常の太さのフォント] [太字のフォント]
+```
+
+フォントを指定しないと、WSL から Windows の BIZ UDGothic を使います。可変フォントは太さを選べないので、太さごとに分かれたフォントファイルを指定してください。
+
+## 構成
+
+```
+src/
+  data/
+    ipip-neo-120.ts     性格・側面・選択肢の定義
+    items.ts            120問の英文と日本語訳
+    test.ts             実際に出す116問（O6 を除く）
+    interpretation.ts   結果の文面（見え方・注意点・伝え方・面接での話し方）
+  scoring.ts            採点
+  analysis.ts           レベルの判定、回答の一貫性、答え方のクセ
+  progress.ts           途中の回答の保存（localStorage）
+  history.ts            過去の結果の保存（localStorage、最大20回分）
+  pages/
+    TestPage.tsx        トップ → 検査 → 結果の画面の切り替え
+    HistoryPage.tsx     途中の検査の再開と、過去の結果
+    AboutPage.tsx       この検査について
+    PrivacyPage.tsx     プライバシーポリシー
+  components/           画面の部品
+  seo.ts                各ページのタイトルと説明文
+  entry-server.tsx      ページの書き出し用の入口
+scripts/
+  prerender.mjs         各ページの HTML を書き出します
+  og-image.mjs          OGP 画像を作ります
+docs/
+  design.md             色・レイアウト・文章のきまり
+```
+
+見た目や文章を変える前に、[docs/design.md](docs/design.md) を読んでください。
+
+## 質問と採点
+
+- 質問は、IPIP-NEO-120（Johnson, 2014）をもとにしています。IPIP の質問はパブリックドメインで公開されています（[ipip.ori.org](https://ipip.ori.org/)）。
+- 日本語訳はこのプロジェクトで作ったもので、心理測定としての妥当性は確かめていません。
+- 政治的な考え方を問う側面（O6）は除いています。採用の場で思想・信条を聞くことは避けるべきとされているためです。そのため、質問は全部で116問です。
+- 「神経症傾向」は向きを反対にして、「情緒の安定」として表しています。5つの性格がどれも「高いほど評価されやすい」向きにそろうようにするためです。
+- SPI など、特定の検査の問題や判定を再現したものではありません。
+
+## 保存するデータ
+
+保存先は、ブラウザの localStorage だけです。
+
+| キー | 中身 |
+|---|---|
+| `personality-test:ipip-neo-120:v2` | 途中の検査の回答 |
+| `personality-test:history:v1` | 終わった検査の回答（最大20回分） |
+
+アクセス解析、広告、Cookie は使っていません。外部のフォントも読み込みません。これらを足す場合は、[プライバシーポリシー](src/pages/PrivacyPage.tsx)も直してください。
