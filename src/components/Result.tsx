@@ -6,6 +6,7 @@ import {
   consistencyRating,
   level,
   levelLabel,
+  showsCaution,
   responseStyle,
   STYLE_LIMITS,
   type Level,
@@ -125,20 +126,25 @@ export default function Result({ items, answers, viewing, history, onView, onBac
     number
   >
 
-  // The facets furthest from the middle of the scale stand out the most.
-  // Take at most one per domain, so the three give more varied material for interviews.
+  // Facets for interview advice: the highest as strengths, the lowest as points to explain.
+  // At most one per domain, so the advice covers different sides of the person.
   const facetIds = Object.keys(scores.facets) as FacetId[]
-  const usedDomains = new Set<DomainId>()
-  const topFacets = facetIds
-    .map((id) => ({ id, mean: scores.facets[id]!.mean }))
-    .sort((a, b) => Math.abs(b.mean - 3) - Math.abs(a.mean - 3))
-    .filter(({ id }) => {
-      const domain = id[0] as DomainId
-      if (usedDomains.has(domain)) return false
-      usedDomains.add(domain)
-      return true
-    })
-    .slice(0, 3)
+  const pickFacets = (lv: 'high' | 'low') => {
+    const usedDomains = new Set<DomainId>()
+    return facetIds
+      .map((id) => ({ id, mean: scores.facets[id]!.mean }))
+      .filter(({ mean }) => level(mean) === lv)
+      .sort((a, b) => (lv === 'high' ? b.mean - a.mean : a.mean - b.mean))
+      .filter(({ id }) => {
+        const domain = id[0] as DomainId
+        if (usedDomains.has(domain)) return false
+        usedDomains.add(domain)
+        return true
+      })
+      .slice(0, 3)
+  }
+  const strongFacets = pickFacets('high')
+  const weakFacets = pickFacets('low')
 
   const rating = ratingStyle[consistencyRating(check.percent)]
 
@@ -189,8 +195,6 @@ export default function Result({ items, answers, viewing, history, onView, onBac
   const styleWarned = style.extreme > STYLE_LIMITS.extreme || style.desirable > STYLE_LIMITS.desirable
   const looksGood = style.desirable > STYLE_LIMITS.desirable
 
-  const topAllHigh = topFacets.every(({ mean }) => mean >= 3)
-
   return (
     <section className="animate-fade-in">
       {viewing && (
@@ -237,8 +241,8 @@ export default function Result({ items, answers, viewing, history, onView, onBac
                 </dd>
               </div>
               <div className="flex gap-3">
-                <dt className={`w-16 shrink-0 font-bold ${answerIssues.length > 0 ? 'text-rose-700' : 'text-slate-500'}`}>
-                  ! 回答
+                <dt className={`w-16 shrink-0 font-bold ${answerIssues.length > 0 ? 'text-rose-700' : 'text-emerald-700'}`}>
+                  {answerIssues.length > 0 ? '! 回答' : '✓ 回答'}
                 </dt>
                 <dd className="text-slate-800">
                   {answerIssues.length > 0 ? answerIssues.join('') : '一貫した答え方ができています。'}
@@ -259,32 +263,52 @@ export default function Result({ items, answers, viewing, history, onView, onBac
             </p>
           </Card>
 
-          <Card title={topAllHigh ? 'あなたの強みと伝え方 TOP3' : 'あなたの特徴と伝え方 TOP3'}>
-            <ol className="space-y-5">
-              {topFacets.map(({ id, mean }, i) => {
-                const domain = id[0] as DomainId
-                const high = mean >= 3
-                return (
-                  <li key={id} className="flex items-start gap-3">
-                    <span className={`mt-0.5 text-lg font-bold ${domainTheme[domain].text}`}>{i + 1}</span>
-                    <div className="flex-1">
-                      <p className="flex flex-wrap items-center gap-2 font-bold">
-                        {facets[id].ja}
-                        <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${high ? levelChip.high : levelChip.low}`}>
-                          {high ? '高い' : '低い'}
-                        </span>
-                        <span className="text-xs font-normal text-slate-400 tabular-nums">{mean.toFixed(1)}</span>
-                      </p>
-                      <p className="mt-1 text-sm text-slate-600">{facetText[id][high ? 'high' : 'low']}</p>
-                      <p className="mt-2 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-700">
-                        <span className="mr-1 text-xs font-bold text-slate-500">面接では</span>
-                        {facetTip[id][high ? 'high' : 'low']}
-                      </p>
+          <Card title="あなたの特徴と伝え方">
+            {strongFacets.length === 0 && weakFacets.length === 0 ? (
+              <p className="text-sm text-slate-600">目立って高い項目も低い項目もなく、どの項目も平均的です。</p>
+            ) : (
+              <div className="space-y-6">
+                {[
+                  { title: '強み', list: strongFacets, high: true },
+                  { title: '低めの項目', list: weakFacets, high: false },
+                ]
+                  .filter((group) => group.list.length > 0)
+                  .map((group) => (
+                    <div key={group.title}>
+                      <h3 className="text-sm font-bold text-slate-500">{group.title}</h3>
+                      <ol className="mt-3 space-y-5">
+                        {group.list.map(({ id, mean }) => {
+                          const domain = id[0] as DomainId
+                          return (
+                            <li key={id} className="flex items-start gap-3">
+                              <DomainBadge id={domain} size="sm" />
+                              <div className="flex-1">
+                                <p className="flex flex-wrap items-center gap-2 font-bold">
+                                  {facets[id].ja}
+                                  <span
+                                    className={`rounded-full px-2 py-0.5 text-xs font-bold ${group.high ? levelChip.high : levelChip.low}`}
+                                  >
+                                    {group.high ? '高い' : '低い'}
+                                  </span>
+                                  <span className="text-xs font-normal text-slate-400 tabular-nums">{mean.toFixed(1)}</span>
+                                </p>
+                                <p className="mt-1 text-sm text-slate-600">{facetText[id][group.high ? 'high' : 'low']}</p>
+                                <p className="mt-2 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-700">
+                                  <span className="mr-1 text-xs font-bold text-slate-500">面接では</span>
+                                  {facetTip[id][group.high ? 'high' : 'low']}
+                                </p>
+                              </div>
+                            </li>
+                          )
+                        })}
+                      </ol>
                     </div>
-                  </li>
-                )
-              })}
-            </ol>
+                  ))}
+                <p className="text-xs leading-relaxed text-slate-500">
+                  似た話にならないよう、1つの性格から1項目ずつ、強みは点数の高い順、低めの項目は低い順に、それぞれ3つまで選んでいます。
+                </p>
+              </div>
+            )}
           </Card>
 
         </div>
@@ -398,7 +422,7 @@ export default function Result({ items, answers, viewing, history, onView, onBac
                     <p className="text-xs font-bold text-slate-500">採用担当からの見え方</p>
                     <p className="mt-1 text-slate-800">{text.view}</p>
                   </div>
-                  {text.caution && (
+                  {text.caution && showsCaution(lv, mean) && (
                     <div className="rounded-2xl bg-amber-50 p-3">
                       <p className="text-xs font-bold text-amber-700">注意点</p>
                       <p className="mt-1 text-slate-800">{text.caution}</p>

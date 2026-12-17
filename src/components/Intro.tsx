@@ -80,10 +80,10 @@ function ClosingBand({ onStart }: { onStart: () => void }) {
 
 /** The sample person's agreeableness score, shown on the trait card. */
 const sampleAgreeableness = 4.1
-const sampleTop: { id: FacetId; mean: number }[] = [
-  { id: 'A3', mean: 4.5 },
-  { id: 'E3', mean: 1.8 },
-  { id: 'C5', mean: 4.2 },
+// Grouped as on the result page: strengths highest first, low items lowest first, one per trait.
+const sampleFacets: { title: string; high: boolean; list: { id: FacetId; mean: number }[] }[] = [
+  { title: '強み', high: true, list: [{ id: 'A3', mean: 4.5 }, { id: 'C5', mean: 4.2 }] },
+  { title: '低めの項目', high: false, list: [{ id: 'E3', mean: 1.8 }] },
 ]
 const sampleConsistency = 94
 const sampleStyle = [
@@ -119,47 +119,48 @@ function TraitScreen() {
           <p className="text-xs font-bold text-slate-500">採用担当からの見え方</p>
           <p className="mt-1 text-slate-800">{text.view}</p>
         </div>
-        {text.caution && (
-          <div className="rounded-xl bg-slate-50 p-3">
-            <p className="text-xs font-bold text-slate-500">注意点</p>
-            <p className="mt-1 text-slate-800">{text.caution}</p>
-          </div>
-        )}
+        {/* At 4.1 the result page shows no caution (only from 4.5), so the sample shows the advice. */}
+        <div className="rounded-xl bg-slate-50 p-3">
+          <p className="text-xs font-bold text-slate-500">伝え方</p>
+          <p className="mt-1 text-slate-800">{text.advice}</p>
+        </div>
       </div>
     </Screen>
   )
 }
 
-/** Feature 2: the top three facets with interview advice. */
+/** Feature 2: strengths and low items, each with interview advice. */
 function InterviewScreen() {
   return (
     <Screen>
-      <p className="font-bold text-navy-900">あなたの特徴と伝え方 TOP3</p>
-      <ol className="mt-4 space-y-4">
-        {sampleTop.map(({ id, mean }, i) => {
-          const high = mean >= 3
-          return (
-            <li key={id} className="flex items-start gap-3">
-              <span className="mt-0.5 font-bold text-navy-700 tabular-nums">{i + 1}</span>
-              <div className="flex-1 text-sm">
-                <p className="flex flex-wrap items-center gap-2 font-bold text-slate-800">
-                  {facets[id].ja}
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-xs ${high ? 'bg-navy-700 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-300'}`}
-                  >
-                    {high ? '高い' : '低い'}
-                  </span>
-                </p>
-                <p className="mt-1 text-slate-600">{facetText[id][high ? 'high' : 'low']}</p>
-                <p className="mt-2 rounded-xl bg-navy-50 px-3 py-2 text-slate-800">
-                  <span className="mr-1 text-xs font-bold text-navy-700">面接では</span>
-                  {facetTip[id][high ? 'high' : 'low']}
-                </p>
-              </div>
-            </li>
-          )
-        })}
-      </ol>
+      <p className="font-bold text-navy-900">あなたの特徴と伝え方</p>
+      <div className="mt-4 space-y-5">
+        {sampleFacets.map((group) => (
+          <div key={group.title}>
+            <p className="text-xs font-bold text-slate-500">{group.title}</p>
+            <ul className="mt-2 space-y-4">
+              {group.list.map(({ id, mean }) => (
+                <li key={id} className="text-sm">
+                  <p className="flex flex-wrap items-center gap-2 font-bold text-slate-800">
+                    {facets[id].ja}
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-xs ${group.high ? 'bg-navy-700 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-300'}`}
+                    >
+                      {group.high ? '高い' : '低い'}
+                    </span>
+                    <span className="text-xs font-normal text-slate-400 tabular-nums">{mean.toFixed(1)}</span>
+                  </p>
+                  <p className="mt-1 text-slate-600">{facetText[id][group.high ? 'high' : 'low']}</p>
+                  <p className="mt-2 rounded-xl bg-navy-50 px-3 py-2 text-slate-800">
+                    <span className="mr-1 text-xs font-bold text-navy-700">面接では</span>
+                    {facetTip[id][group.high ? 'high' : 'low']}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </Screen>
   )
 }
@@ -213,7 +214,7 @@ const features: { label: string; title: string; more: string; screen: ReactNode 
   {
     label: '面接での伝え方',
     title: '面接での伝え方までわかります。',
-    more: '目立つ特徴の上位3つについて、面接での話し方まで示すのが、この検査の特徴です。',
+    more: '強みだけでなく低めの項目についても、面接での話し方まで示すのが、この検査の特徴です。',
     screen: <InterviewScreen />,
   },
   {

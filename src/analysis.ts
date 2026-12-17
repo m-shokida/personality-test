@@ -18,6 +18,15 @@ export function level(mean: number): Level {
 
 export const levelLabel: Record<Level, string> = { high: '高め', mid: 'ふつう', low: '低め' }
 
+/**
+ * The caution for a high trait is about it being too high ("極端に高いと…"),
+ * so it is shown only from this score on, where it actually applies.
+ */
+export const EXTREME_HIGH = 4.5
+
+/** Whether a trait's caution text should be shown at this score. Low-trait cautions always apply. */
+export const showsCaution = (lv: Level, mean: number) => lv === 'low' || (lv === 'high' && round1(mean) >= EXTREME_HIGH)
+
 export interface ScoredItem {
   item: Item
   answer: Answer
