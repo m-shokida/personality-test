@@ -3,7 +3,8 @@ import type { ReactNode } from 'react'
 // Shared typography for text pages such as About and Privacy.
 export function Article({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <article className="mx-auto max-w-3xl animate-fade-in leading-relaxed">
+    // 57.5rem: a fifth wider than max-w-3xl (48rem), still short of the page width (max-w-6xl).
+    <article className="mx-auto max-w-230 animate-fade-in leading-relaxed">
       <div className="px-1 pt-2">
         <h1 className="text-2xl font-bold text-balance text-slate-900 md:text-3xl">{title}</h1>
       </div>
