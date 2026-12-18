@@ -1,7 +1,7 @@
 // Page titles and descriptions, used both by the prerender script (static <head>)
 // and by the pages themselves (document.title while the app runs).
 
-export const SITE_NAME = '性格検査トレーニング'
+export const SITE_NAME = 'ミエカタ'
 
 /** Where the site is published. Used for canonical URLs and link-preview images (scripts/prerender.mjs). */
 export const SITE_URL = 'https://job-personality-test.m-shokida.com'
@@ -32,13 +32,13 @@ export const pages = {
     path: '/about',
     title: `この検査について｜${SITE_NAME}`,
     description:
-      '性格検査トレーニングの目的、使っている質問（IPIP-NEO-120）、結果の読み方と注意点をまとめています。',
+      'ミエカタの目的、使っている質問（IPIP-NEO-120）、結果の読み方と注意点をまとめています。',
   },
   privacy: {
     path: '/privacy',
     title: `プライバシーポリシー｜${SITE_NAME}`,
     description:
-      '性格検査トレーニングのプライバシーポリシーです。回答はブラウザの中だけで採点され、サーバーには送信されません。保存するデータと消し方を説明します。',
+      'ミエカタのプライバシーポリシーです。回答はブラウザの中だけで採点され、サーバーには送信されません。保存するデータと消し方を説明します。',
   },
 } satisfies Record<string, PageMeta>
 

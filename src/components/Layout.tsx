@@ -12,7 +12,7 @@ function Logo() {
           <span key={d.id} className={`size-2.5 rounded-full ${domainTheme[d.id].badge}`} />
         ))}
       </span>
-      性格検査トレーニング
+      ミエカタ
     </span>
   )
 }

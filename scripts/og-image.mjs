@@ -25,7 +25,7 @@ const svg = `
   <rect width="1200" height="630" fill="#f8fafc" />
   <rect x="48" y="48" width="1104" height="534" rx="40" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
   ${dots.map((c, i) => `<circle cx="${120 + i * 34}" cy="138" r="11" fill="${c}" />`).join('')}
-  <text x="310" y="149" font-family="${family}" font-weight="700" font-size="34" fill="#334155">性格検査トレーニング</text>
+  <text x="310" y="149" font-family="${family}" font-weight="700" font-size="34" fill="#334155">ミエカタ</text>
   <text x="104" y="290" font-family="${family}" font-weight="700" font-size="78" fill="#0f172a">あなたの回答、</text>
   <text x="104" y="392" font-family="${family}" font-weight="700" font-size="78" fill="#0f172a">採用担当にはどう見える？</text>
   <text x="104" y="490" font-family="${family}" font-weight="400" font-size="34" fill="#475569">就活・転職の性格検査対策｜無料・登録不要</text>
