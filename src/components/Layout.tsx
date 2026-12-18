@@ -22,13 +22,13 @@ function Logo() {
   )
 }
 
-// The header keeps only what visitors look for; the privacy policy is in the footer.
 // The top page needs no link of its own: the logo goes there.
 const headerLinks = [
-  { to: paths.history, label: '履歴' },
   { to: paths.about, label: 'ミエカタについて' },
+  { to: paths.privacy, label: 'プライバシーポリシー' },
 ]
-const footerLinks = [...headerLinks, { to: paths.privacy, label: 'プライバシーポリシー' }]
+// The history stays reachable from the footer (it is also where "stop" leads).
+const footerLinks = [{ to: paths.history, label: '履歴' }, ...headerLinks]
 
 export default function Layout() {
   const [focus, setFocus] = useState<FocusMode | null>(null)
@@ -49,7 +49,7 @@ export default function Layout() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Starting is offered on every page (header button), so the resume question lives here too.
+  // The resume question is shared by every start button, so it lives here.
   const [unfinished, setUnfinished] = useState<Progress | null>(null)
   const startNew = () => {
     setUnfinished(null)
@@ -86,27 +86,18 @@ export default function Layout() {
               <Link to={paths.top}>
                 <Logo />
               </Link>
-              <div className="flex items-center gap-6">
-                <nav className="hidden gap-6 text-[15px] text-slate-600 md:flex">
-                  {headerLinks.map((l) => (
-                    <NavLink
-                      key={l.to}
-                      to={l.to}
-                      end
-                      className={({ isActive }) => (isActive ? 'font-bold text-navy-900' : 'hover:text-navy-900')}
-                    >
-                      {l.label}
-                    </NavLink>
-                  ))}
-                </nav>
-                <button
-                  type="button"
-                  onClick={startExamination}
-                  className="rounded-xl bg-navy-700 px-4 py-2 text-sm font-bold text-white transition hover:bg-navy-600"
-                >
-                  検査をはじめる
-                </button>
-              </div>
+              <nav className="hidden gap-6 text-[15px] text-slate-600 md:flex">
+                {headerLinks.map((l) => (
+                  <NavLink
+                    key={l.to}
+                    to={l.to}
+                    end
+                    className={({ isActive }) => (isActive ? 'font-bold text-navy-900' : 'hover:text-navy-900')}
+                  >
+                    {l.label}
+                  </NavLink>
+                ))}
+              </nav>
             </>
           )}
         </div>
