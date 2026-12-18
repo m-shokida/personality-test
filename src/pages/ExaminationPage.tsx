@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { frontierOf, isComplete, loadUnfinished } from '../attempt'
+import ExaminationGuide from '../components/ExaminationGuide'
 import Quiz from '../components/Quiz'
 import type { Answer, Item } from '../data/ipip-neo-120'
 import { testItems as items } from '../data/test'
@@ -14,7 +15,8 @@ import { useDocumentTitle } from '../useDocumentTitle'
 
 /**
  * Answering the questions. Opens on the saved attempt (at its first unanswered question),
- * or on a new one when asked to start fresh. Reloading the page keeps the place.
+ * or on a new one when asked to start fresh. A new attempt starts with a short guide.
+ * Reloading the page keeps the place.
  */
 export default function ExaminationPage() {
   const navigate = useNavigate()
@@ -24,6 +26,8 @@ export default function ExaminationPage() {
   const [loaded, setLoaded] = useState(false)
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<Answers>({})
+  // A resumed attempt goes straight to its question; a new one shows the guide first.
+  const [started, setStarted] = useState(false)
 
   /* oxlint-disable react/set-state-in-effect, react-hooks/exhaustive-deps */
   useEffect(() => {
@@ -36,6 +40,7 @@ export default function ExaminationPage() {
       if (saved) {
         setAnswers(saved.answers)
         setIndex(Math.min(frontierOf(saved.answers), items.length - 1))
+        setStarted(true)
       }
     }
     setLoaded(true)
@@ -49,9 +54,10 @@ export default function ExaminationPage() {
     return () => setFocus(null)
   }, [setFocus, navigate])
 
-  useDocumentTitle(screenTitle.quiz(index + 1, items.length))
+  useDocumentTitle(started ? screenTitle.quiz(index + 1, items.length) : screenTitle.guide)
 
   if (!loaded) return null
+  if (!started) return <ExaminationGuide total={items.length} onStart={() => setStarted(true)} />
 
   const answer = (item: Item, value: Answer) => {
     const next = { ...answers, [item.num]: value }

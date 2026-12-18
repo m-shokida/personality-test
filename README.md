@@ -84,7 +84,7 @@ src/
   history.ts            過去の結果の保存（localStorage、最大20回分）
   pages/
     TopPage.tsx         トップ（/）。はじめるときに、途中の検査があれば再開するか聞きます
-    ExaminationPage.tsx 検査（/examination）。再読み込みしても続きから再開します
+    ExaminationPage.tsx 検査（/examination）。新しくはじめるときは最初に説明の画面を出します。再読み込みしても続きから再開します
     ResultPage.tsx      結果（/result、過去の結果は /result?id=…）
     HistoryPage.tsx     履歴（/history）。途中の検査の再開と、過去の結果
     AboutPage.tsx       ミエカタについて

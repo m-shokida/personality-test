@@ -57,6 +57,7 @@ export const pages = {
 
 /** Title for the quiz and result screens, which only exist in the running app. */
 export const screenTitle = {
+  guide: `検査をはじめる前に｜${SITE_NAME}`,
   quiz: (n: number, total: number) => `回答中（${n} / ${total}）｜${SITE_NAME}`,
   result: `結果｜${SITE_NAME}`,
 }
