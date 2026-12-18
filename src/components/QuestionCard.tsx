@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { choices, type Answer, type Item } from '../data/ipip-neo-120'
 
 /** Input is ignored this long after a question appears, so a double click can't answer the next one. */
@@ -28,6 +28,19 @@ const circleActive: Record<Answer, string> = {
   3: 'border-slate-600 bg-slate-500 shadow-md',
   4: 'border-amber-600 bg-amber-500 shadow-md',
   5: 'border-amber-600 bg-amber-500 shadow-md',
+}
+
+function Lines({ lines, className }: { lines: readonly string[]; className: string }) {
+  return (
+    <span className={className}>
+      {lines.map((line, i) => (
+        <Fragment key={i}>
+          {i > 0 && <br />}
+          {line}
+        </Fragment>
+      ))}
+    </span>
+  )
 }
 
 interface CardProps {
@@ -103,20 +116,10 @@ export default function QuestionCard({ item, number, selected, onAnswer }: CardP
                   />
                 </span>
                 <span
-                  className={`text-[13px] leading-snug sm:text-sm ${
-                    active ? 'font-bold text-slate-800' : 'text-slate-500'
-                  }`}
+                  className={`text-xs leading-snug sm:text-sm ${active ? 'font-bold text-slate-800' : 'text-slate-500'}`}
                 >
-                  <span className="sm:hidden">
-                    {choice.tiny[0]}
-                    <br />
-                    {choice.tiny[1]}
-                  </span>
-                  <span className="hidden sm:inline">
-                    {choice.short[0]}
-                    <br />
-                    {choice.short[1]}
-                  </span>
+                  <Lines className="sm:hidden" lines={choice.tiny} />
+                  <Lines className="hidden sm:inline" lines={choice.short} />
                 </span>
               </button>
             )

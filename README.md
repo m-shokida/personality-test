@@ -115,7 +115,7 @@ docs/
 
 | キー | 中身 |
 |---|---|
-| `personality-test:ipip-neo-120:v2` | 途中の検査の回答 |
+| `personality-test:ipip-neo-120:v2` | 途中の検査の回答。問題のセット（[src/data/test.ts](src/data/test.ts) の `itemSetId`）も一緒に保存し、今の問題と合わないときは捨てます |
 | `personality-test:history:v1` | 終わった検査の回答（最大20回分） |
 
 アクセス解析、広告、Cookie は使っていません。外部のフォントも読み込みません。これらを足す場合は、[プライバシーポリシー](src/pages/PrivacyPage.tsx)も直してください。

@@ -47,9 +47,9 @@ const levelChip: Record<Level, string> = {
   low: 'bg-white text-slate-700 ring-1 ring-slate-300',
 }
 
-function Card({ title, children, className = '' }: { title?: string; children: ReactNode; className?: string }) {
+function Card({ id, title, children, className = '' }: { id?: string; title?: string; children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-6 ${className}`}>
+    <div id={id} className={`scroll-mt-24 rounded-3xl bg-white p-5 ring-1 ring-slate-200 sm:p-6 ${className}`}>
       {title && <h2 className="mb-3 font-bold">{title}</h2>}
       {children}
     </div>
@@ -157,15 +157,30 @@ export default function Result({ items, answers, viewing, history, onView, onBac
   // --- The conclusion at the top: how recruiters tend to see these answers. ---
   const levels = domains.map((d) => ({ id: d.id, mean: means[d.id], level: level(means[d.id]) }))
   const strengths = levels.filter((l) => l.level === 'high').map((l) => `「${domainWords[l.id].strength}」`)
-  // With no high domain, name the person's own highest facets instead of saying "no strengths".
+  // At most two cautions, the lowest first, so a low result doesn't read as a list of faults.
+  const lows = levels.filter((l) => l.level === 'low').sort((a, b) => a.mean - b.mean)
+  const cautions = lows.slice(0, 2).map((l) => `「${domainWords[l.id].caution}」`)
+  // With no high or low trait, the summary names the same items as the card below, so the two agree.
+  const facetNames = (list: { id: FacetId }[]) => list.map(({ id }) => `「${facets[id].ja}」`).join('')
+  // With no high item at all, name the person's own highest ones instead of saying "no strengths".
   const ownHighs = facetIds
     .map((id) => ({ id, mean: scores.facets[id]!.mean }))
     .sort((a, b) => b.mean - a.mean)
     .slice(0, 2)
-    .map(({ id }) => `「${facets[id].ja}」`)
-  // At most two cautions, the lowest first, so a low result doesn't read as a list of faults.
-  const lows = levels.filter((l) => l.level === 'low').sort((a, b) => a.mean - b.mean)
-  const cautions = lows.slice(0, 2).map((l) => `「${domainWords[l.id].caution}」`)
+  const strengthLine =
+    strengths.length > 0
+      ? `${strengths.join('')}と評価されやすいです。`
+      : strongFacets.length > 0
+        ? `5つの性格に目立って高いものはありませんが、細かい項目では${facetNames(strongFacets)}が高めです。`
+        : `目立って高い項目はありませんが、あなたの中では${facetNames(ownHighs)}が比較的高めです。`
+  const cautionLine =
+    cautions.length > 0
+      ? `${cautions.join('')}と見られやすいです。伝え方しだいで、強みにもなります。`
+      : weakFacets.length > 0
+        ? `5つの性格に目立って低いものはありませんが、細かい項目では${facetNames(weakFacets)}が低めです。伝え方を用意しておきましょう。`
+        : '注意して見られやすい性格は、特に見当たりません。'
+  // Domain cautions are explained in the five traits; facet ones in the card of features.
+  const cautionTarget = cautions.length > 0 ? 'traits' : weakFacets.length > 0 ? 'features' : null
   // The most distinctive domains name the type; the strongest one gives the noun.
   const picks = levels
     .filter((l) => l.level !== 'mid')
@@ -183,14 +198,15 @@ export default function Result({ items, answers, viewing, history, onView, onBac
 
   const answerIssues = [
     ...(check.flagged.length > 0 && consistencyRating(check.percent) !== 'good'
-      ? [`一貫性が${rating.label}です（${check.flagged.length}か所で食い違い）。`]
+      ? [`一貫性が${rating.label}です（${check.flagged.length}の側面で食い違い）。`]
       : []),
     ...(style.desirable > STYLE_LIMITS.desirable ? ['良く見せすぎの傾向があります。'] : []),
     ...(style.extreme > STYLE_LIMITS.extreme ? ['極端な答えが多めです。'] : []),
     ...(style.neutral > STYLE_LIMITS.neutral ? ['「どちらともいえない」が多めです。'] : []),
   ]
-  const scrollToCheck = () => document.getElementById('answer-check')?.scrollIntoView({ behavior: 'smooth' })
-  const scrollToTraits = () => document.getElementById('traits')?.scrollIntoView({ behavior: 'smooth' })
+  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  // With many contradictions, the type name can't be trusted much.
+  const unreliable = consistencyRating(check.percent) === 'poor'
 
   // Extreme or too-favorable answers can make perfect consistency look unnatural.
   const styleWarned = style.extreme > STYLE_LIMITS.extreme || style.desirable > STYLE_LIMITS.desirable
@@ -217,25 +233,27 @@ export default function Result({ items, answers, viewing, history, onView, onBac
       <div className="mx-auto max-w-3xl space-y-4">
         <div className="space-y-4">
           <div className="rounded-3xl bg-white p-6 ring-1 ring-slate-200 sm:p-8">
+            {unreliable && (
+              <p className="mb-4 rounded-2xl bg-rose-50 px-4 py-3 text-sm leading-relaxed text-rose-800">
+                答えの食い違いが多いため、この結果は参考程度に見てください。
+                <button type="button" onClick={() => scrollTo('answer-check')} className="ml-1 font-bold underline">
+                  食い違った質問を見る →
+                </button>
+              </p>
+            )}
             <h1 className="text-sm font-bold text-slate-500">採用担当からは、こう見えやすいです</h1>
             <p className="mt-2 text-2xl leading-snug font-bold text-balance text-slate-900 sm:text-3xl">「{typeName}」</p>
             <dl className="mt-6 space-y-4 text-sm leading-relaxed sm:text-base">
               <div className="flex gap-3">
                 <dt className="w-16 shrink-0 font-bold text-emerald-700">◎ 強み</dt>
-                <dd className="text-slate-800">
-                  {strengths.length > 0
-                    ? `${strengths.join('')}と評価されやすいです。`
-                    : `あなたの中では、${ownHighs.join('')}が高めです。`}
-                </dd>
+                <dd className="text-slate-800">{strengthLine}</dd>
               </div>
               <div className="flex gap-3">
                 <dt className="w-16 shrink-0 font-bold text-amber-700">△ 注意</dt>
                 <dd className="text-slate-800">
-                  {cautions.length > 0
-                    ? `${cautions.join('')}と見られやすいです。伝え方しだいで、強みにもなります。`
-                    : '注意して見られやすい性格は、特に見当たりません。'}
-                  {cautions.length > 0 && (
-                    <button type="button" onClick={scrollToTraits} className="ml-2 font-bold underline">
+                  {cautionLine}
+                  {cautionTarget && (
+                    <button type="button" onClick={() => scrollTo(cautionTarget)} className="ml-2 font-bold underline">
                       伝え方を見る →
                     </button>
                   )}
@@ -248,7 +266,7 @@ export default function Result({ items, answers, viewing, history, onView, onBac
                 <dd className="text-slate-800">
                   {answerIssues.length > 0 ? answerIssues.join('') : '一貫した答え方ができています。'}
                   {answerIssues.length > 0 && (
-                    <button type="button" onClick={scrollToCheck} className="ml-2 font-bold underline">
+                    <button type="button" onClick={() => scrollTo('answer-check')} className="ml-2 font-bold underline">
                       確認する →
                     </button>
                   )}
@@ -264,7 +282,7 @@ export default function Result({ items, answers, viewing, history, onView, onBac
             </p>
           </Card>
 
-          <Card title="あなたの特徴と伝え方">
+          <Card id="features" title="あなたの特徴と伝え方">
             {strongFacets.length === 0 && weakFacets.length === 0 ? (
               <p className="text-sm text-slate-600">目立って高い項目も低い項目もなく、どの項目も平均的です。</p>
             ) : (
@@ -315,7 +333,7 @@ export default function Result({ items, answers, viewing, history, onView, onBac
         </div>
 
         <div className="space-y-4 pt-6">
-          <h2 id="answer-check" className="scroll-mt-6 text-lg font-bold">回答のチェック</h2>
+          <h2 id="answer-check" className="scroll-mt-24 text-lg font-bold">回答のチェック</h2>
           <Card>
             {/* The rating sits by the heading, so the number and its sentence read as one. */}
             <div className="mb-3 flex items-center gap-2">
@@ -339,10 +357,10 @@ export default function Result({ items, answers, viewing, history, onView, onBac
                 ? styleWarned
                   ? '同じ性格を測る質問への答えが、すべてそろっています。ただし極端な答えが多いため、そろいすぎていて不自然に見えることもあります。'
                   : '同じ性格を測る質問への答えが、すべてそろっています。実際の検査でも、食い違いの少なさは信頼できる回答のしるしになります。'
-                : `${check.flagged.length}つの側面で、同じ性格を測る質問への答えが食い違っています。実際の検査でも食い違いは見られているので、どちらが本当の自分に近いかを考えておきましょう。`}
+                : `${check.flagged.length}の側面で、同じ性格を測る質問への答えが食い違っています。実際の検査でも食い違いは見られているので、どちらが本当の自分に近いかを考えておきましょう。`}
             </p>
             {check.flagged.length > 0 && (
-              <details className="mt-3 rounded-2xl bg-slate-50 p-3 text-sm">
+              <details open className="mt-3 rounded-2xl bg-slate-50 p-3 text-sm">
                 <summary className="cursor-pointer font-bold text-slate-700">食い違った質問を見る</summary>
                 <p className="mt-2 text-xs leading-relaxed text-slate-500">
                   各側面で、いちばん食い違っている2問を並べています。「逆」の付いた質問は反対の意味なので、答えも反対になるのが自然です。
@@ -370,14 +388,14 @@ export default function Result({ items, answers, viewing, history, onView, onBac
             <ul className="space-y-4">
               <StyleMeter
                 label="良く見せすぎ"
-                note="企業が好みそうな側の端（「とても当てはまる」か「まったく当てはまらない」）を選んだ質問の割合です。"
+                note="企業が好みそうな側の端（「当てはまる」か「当てはまらない」）を選んだ質問の割合です。"
                 value={style.desirable}
                 limit={STYLE_LIMITS.desirable}
                 warning="企業が好みそうな答えに偏っています。市販の検査にはこうした答え方を見抜く仕組みがあり、かえって信頼性が低いと判断されることがあります。"
               />
               <StyleMeter
                 label="極端な答え"
-                note="「まったく当てはまらない」か「とても当てはまる」を選んだ質問の割合です。"
+                note="「当てはまらない」か「当てはまる」を選んだ質問の割合です。"
                 value={style.extreme}
                 limit={STYLE_LIMITS.extreme}
                 warning={
@@ -397,7 +415,7 @@ export default function Result({ items, answers, viewing, history, onView, onBac
             <p className="mt-3 text-xs text-slate-400">縦線は注意の目安です。線を超えると「注意」が付きます。</p>
           </Card>
 
-          <h2 id="traits" className="scroll-mt-6 pt-6 text-lg font-bold">5つの性格と採用担当からの見え方</h2>
+          <h2 id="traits" className="scroll-mt-24 pt-6 text-lg font-bold">5つの性格と採用担当からの見え方</h2>
           {domains.map((domain) => {
             const mean = scores.domains[domain.id].mean
             const lv = level(mean)

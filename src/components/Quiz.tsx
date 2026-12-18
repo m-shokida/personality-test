@@ -1,3 +1,4 @@
+import { answeredCount as countAnswered, frontierOf } from '../attempt'
 import type { Answer, Item } from '../data/ipip-neo-120'
 import type { Answers } from '../scoring'
 import QuestionCard from './QuestionCard'
@@ -13,7 +14,9 @@ interface Props {
 export default function Quiz({ items, index, answers, onAnswer, onJump }: Props) {
   const item = items[index]
   const selected = answers[item.num]
-  const answeredCount = Object.keys(answers).length
+  const answeredCount = countAnswered(answers)
+  // Questions up to the first unanswered one can be opened from the list, so the order is kept.
+  const frontier = frontierOf(answers)
 
   return (
     <section className="mx-auto flex w-full max-w-2xl flex-1 flex-col">
@@ -67,20 +70,33 @@ export default function Quiz({ items, index, answers, onAnswer, onJump }: Props)
         <summary className="cursor-pointer py-2 text-center hover:text-slate-800">
           一覧を見る（回答済み {answeredCount} / {items.length}）
         </summary>
-        {/* One cell per question, display only. */}
-        <div className="mt-2 grid grid-cols-20 gap-0.5 sm:gap-1" aria-hidden="true">
-          {items.map((it, i) => (
-            <div
-              key={it.num}
-              className={`aspect-square rounded-sm ${
-                i === index
-                  ? 'bg-amber-400'
-                  : answers[it.num] !== undefined
-                    ? 'bg-slate-500'
-                    : 'bg-slate-200'
-              }`}
-            />
-          ))}
+        {/* One numbered cell per question; pressing one opens that question. */}
+        <div className="mt-2 grid grid-cols-10 gap-1 sm:grid-cols-20">
+          {items.map((it, i) => {
+            const current = i === index
+            const answered = answers[it.num] !== undefined
+            return (
+              <button
+                key={it.num}
+                type="button"
+                onClick={() => onJump(i)}
+                disabled={current || i > frontier}
+                aria-label={`${i + 1}問目${answered ? '（回答済み）' : ''}`}
+                aria-current={current ? 'step' : undefined}
+                className={`aspect-square rounded-md text-[11px] font-bold tabular-nums transition ${
+                  current
+                    ? 'bg-amber-400 text-amber-950'
+                    : answered
+                      ? 'bg-slate-500 text-white hover:bg-slate-700'
+                      : i === frontier
+                        ? 'bg-slate-200 text-slate-600 hover:bg-slate-300'
+                        : 'bg-slate-200 text-slate-400'
+                }`}
+              >
+                {i + 1}
+              </button>
+            )
+          })}
         </div>
         <div className="mt-2 flex gap-4">
           <span className="flex items-center gap-1">

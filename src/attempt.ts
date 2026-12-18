@@ -6,7 +6,7 @@ import type { Answers } from './scoring'
 
 export const isComplete = (answers: Answers) => items.every((item) => answers[item.num] !== undefined)
 
-export const answeredCount = (answers: Answers) => Object.keys(answers).length
+export const answeredCount = (answers: Answers) => items.filter((item) => answers[item.num] !== undefined).length
 
 /** The first unanswered question, or the number of items when all are answered. */
 export const frontierOf = (answers: Answers) => {

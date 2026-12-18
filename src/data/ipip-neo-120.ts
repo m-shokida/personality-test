@@ -76,12 +76,13 @@ export const facets: Record<FacetId, Facet> = {
 }
 
 export const choices = [
-  // short: two-line label under each circle. tiny: the same for phones, four characters a line at most.
-  { value: 1, ja: 'まったく当てはまらない', short: ['まったく', '違う'], tiny: ['まったく', '違う'] },
-  { value: 2, ja: 'あまり当てはまらない', short: ['あまり', '違う'], tiny: ['あまり', '違う'] },
-  { value: 3, ja: 'どちらともいえない', short: ['どちらとも', 'いえない'], tiny: ['どちら', 'でもない'] },
-  { value: 4, ja: 'やや当てはまる', short: ['やや', '当てはまる'], tiny: ['やや', 'そう'] },
-  { value: 5, ja: 'とても当てはまる', short: ['とても', '当てはまる'], tiny: ['とても', 'そう'] },
+  // The labels under each circle are ja split into lines: short for wider screens,
+  // tiny for phones (five characters a line at most). Every place uses these same words.
+  { value: 1, ja: '当てはまらない', short: ['当てはまらない'], tiny: ['当てはま', 'らない'] },
+  { value: 2, ja: 'あまり当てはまらない', short: ['あまり', '当てはまらない'], tiny: ['あまり', '当てはま', 'らない'] },
+  { value: 3, ja: 'どちらともいえない', short: ['どちらとも', 'いえない'], tiny: ['どちらとも', 'いえない'] },
+  { value: 4, ja: 'やや当てはまる', short: ['やや', '当てはまる'], tiny: ['やや', '当てはまる'] },
+  { value: 5, ja: '当てはまる', short: ['当てはまる'], tiny: ['当てはまる'] },
 ] as const
 
 export type Answer = (typeof choices)[number]['value']
