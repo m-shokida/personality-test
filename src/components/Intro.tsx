@@ -24,7 +24,7 @@ function StartButton({ onStart }: { onStart: () => void }) {
       onClick={onStart}
       className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-navy-700 px-12 py-4 text-lg font-bold text-white transition hover:bg-navy-600 active:scale-[0.99] sm:w-auto"
     >
-      検査をはじめる
+      ミエカタで検査をはじめる
       <Icon name="arrow" className="size-5" />
     </button>
   )
@@ -59,7 +59,7 @@ function ClosingBand({ onStart }: { onStart: () => void }) {
           </div>
         </div>
         <p className="mt-12 text-xs leading-relaxed text-navy-200">
-          SPIなど特定の検査の問題や判定を再現したものではありません。
+          ミエカタは、SPIなど特定の検査の問題や判定を再現したものではありません。
           <Link to={paths.about} className="ml-1 underline hover:text-white">
             この検査について
           </Link>
@@ -226,10 +226,11 @@ export default function Intro({ onStart }: Props) {
       <section className={band}>
         <div className={inner}>
           <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-4 text-sm font-bold text-navy-700 md:text-base">ミエカタ｜採用担当からの「見え方」がわかる性格検査</p>
             {/* Two tones: the question, then who it is for, in gray. */}
             <h1 className="text-3xl leading-snug font-bold text-balance md:text-5xl md:leading-tight">
               <span className="text-navy-900">あなたの回答、採用担当にはどう見える？</span>
-              <span className="text-slate-400">就活・転職の性格検査を受ける前に、一度試しておきましょう。</span>
+              <span className="text-slate-400">就活・転職の性格検査を受ける前に、ミエカタで一度試しておきましょう。</span>
             </h1>
             <div className="mt-8">
               <StartButton onStart={onStart} />
