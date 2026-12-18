@@ -235,7 +235,7 @@ export default function Intro({ onStart }: Props) {
               <StartButton onStart={onStart} />
             </div>
             {/* What it costs, right under the button. */}
-            <p className="mt-5 text-sm text-slate-600">無料・登録不要・約15分で完結</p>
+            <p className="mt-5 text-sm text-slate-600">約15分で完結</p>
           </div>
         </div>
       </section>
