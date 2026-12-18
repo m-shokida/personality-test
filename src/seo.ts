@@ -10,6 +10,8 @@ export interface PageMeta {
   path: string
   title: string
   description: string
+  /** Keep out of search results and the sitemap (pages with no content of their own). */
+  noindex?: boolean
 }
 
 export const pages = {
@@ -23,6 +25,8 @@ export const pages = {
     path: '/history',
     title: `履歴｜${SITE_NAME}`,
     description: 'この端末で受けた性格検査の記録です。途中の検査の再開や、過去の結果の確認ができます。',
+    // Shows only what this browser saved, so there is nothing for search engines to read.
+    noindex: true,
   },
   about: {
     path: '/about',

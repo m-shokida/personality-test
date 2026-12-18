@@ -53,6 +53,8 @@ npm run preview   # http://localhost:4173/
   - 書き出すページは `/`、`/history`、`/about`、`/privacy` です。
   - 検索エンジンやリンクのプレビューは、JavaScript を動かさなくても中身とメタ情報を読めます。
   - それ以外のパス用に、トップページと同じ中身の `404.html` も書き出します。GitHub Pages は、存在しないパスにこれを返します。
+  - 検索エンジン向けに `sitemap.xml` と `robots.txt` も書き出します。`sitemap.xml` に載せるのは、[src/seo.ts](src/seo.ts) の `pages` のうち `noindex` でないページです（履歴ページは、端末に保存した内容しか出さないので `noindex` にしています）。
+  - 正規 URL と `sitemap.xml` の URL は、`/about/` のように末尾に `/` を付けます。GitHub Pages は `/about` を `/about/` に転送するためです。
 - 環境変数 `SITE_URL` を付けてビルドすると、`src/seo.ts` の値の代わりにその URL を使います。空にすると、正規 URL などのタグは出力されません。
 
 ### OGP 画像
