@@ -3,6 +3,9 @@
 
 export const SITE_NAME = '性格検査トレーニング'
 
+/** Where the site is published. Used for canonical URLs and link-preview images (scripts/prerender.mjs). */
+export const SITE_URL = 'https://job-personality-test.m-shokida.com'
+
 export interface PageMeta {
   path: string
   title: string

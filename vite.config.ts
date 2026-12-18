@@ -4,7 +4,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Served from GitHub Pages at https://m-shokida.github.io/personality-test/
-  base: '/personality-test/',
+  // Served at the root of its own domain (SITE_URL in src/seo.ts). If it ever moves under a path,
+  // set it here (e.g. '/personality-test/'); the router follows it (src/basename.ts).
+  base: '/',
   plugins: [react(), tailwindcss()],
 })

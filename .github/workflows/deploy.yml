@@ -28,10 +28,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      # The public URL is SITE_URL in src/seo.ts.
       - run: npm run build
-        env:
-          # Used for canonical URLs and link-preview images (scripts/prerender.mjs).
-          SITE_URL: https://m-shokida.github.io/personality-test
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -1,18 +1,18 @@
 // Writes one static HTML file per page, with its content and meta tags, after `vite build`.
 // Search engines and link previews (X, LINE, ...) read these without running JavaScript.
 //
-// Usage: SITE_URL=https://example.com node scripts/prerender.mjs
-// Without SITE_URL, tags that need an absolute URL (canonical, og:url, og:image) are left out.
+// The public URL comes from SITE_URL in src/seo.ts. Set the SITE_URL environment variable to override it,
+// e.g. to preview tags for another host; set it to an empty string to leave those tags out.
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const dist = path.resolve('dist')
 const ssrDir = path.resolve('dist-ssr')
-const { render, pages, SITE_NAME } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
+const { render, pages, SITE_NAME, SITE_URL } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
-const siteUrl = (process.env.SITE_URL ?? '').replace(/\/$/, '')
+const siteUrl = (process.env.SITE_URL ?? SITE_URL).replace(/\/$/, '')
 if (!siteUrl) {
   console.warn('prerender: SITE_URL is not set, so canonical, og:url and og:image are left out.')
 }

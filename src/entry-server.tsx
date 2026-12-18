@@ -6,9 +6,9 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import App from './App'
 import { basename } from './basename'
-import { pages, SITE_NAME } from './seo'
+import { pages, SITE_NAME, SITE_URL } from './seo'
 
-export { pages, SITE_NAME }
+export { pages, SITE_NAME, SITE_URL }
 
 /** Renders a page; `url` is the app's own path (e.g. "/about"), without the base path. */
 export function render(url: string) {
