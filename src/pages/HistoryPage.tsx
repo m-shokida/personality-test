@@ -4,7 +4,7 @@ import Icon from '../components/Icon'
 import { domains } from '../data/ipip-neo-120'
 import { testItems as items } from '../data/test'
 import { clearHistory, formatDate, loadHistory, type HistoryEntry } from '../history'
-import type { TestAction } from '../navigation'
+import { paths, resultPath, type ResultState } from '../navigation'
 import { loadProgress, type Progress } from '../progress'
 import { score } from '../scoring'
 import { pages } from '../seo'
@@ -27,8 +27,6 @@ export default function HistoryPage() {
     setHistory(loadHistory())
   }, [])
   /* oxlint-enable react/set-state-in-effect */
-
-  const go = (action: TestAction) => navigate('/', { state: action })
 
   const loaded = progress !== undefined
   const answered = progress ? Object.keys(progress.answers).length : 0
@@ -54,7 +52,7 @@ export default function HistoryPage() {
               </div>
               <button
                 type="button"
-                onClick={() => go({ type: 'resume' })}
+                onClick={() => navigate(paths.examination)}
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-navy-700 px-10 py-4 font-bold text-white transition hover:bg-navy-600 sm:w-auto"
               >
                 {answered + 1}問目から再開する
@@ -68,7 +66,7 @@ export default function HistoryPage() {
             {history.length === 0 ? (
               <div className="mt-3 rounded-3xl bg-white p-6 text-sm text-slate-600 ring-1 ring-slate-200">
                 <p>まだ結果はありません。最後まで答えると、ここに残ります。</p>
-                <Link to="/" className="mt-3 inline-flex items-center gap-1 font-bold text-navy-700 underline underline-offset-4">
+                <Link to={paths.top} className="mt-3 inline-flex items-center gap-1 font-bold text-navy-700 underline underline-offset-4">
                   トップページへ
                   <Icon name="arrow" className="size-4" />
                 </Link>
@@ -82,7 +80,7 @@ export default function HistoryPage() {
                       <li key={entry.id}>
                         <button
                           type="button"
-                          onClick={() => go({ type: 'view', id: entry.id })}
+                          onClick={() => navigate(resultPath(entry.id), { state: { from: 'history' } satisfies ResultState })}
                           className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-4 text-left hover:bg-slate-50"
                         >
                           <span className="text-sm font-bold text-slate-800">{formatDate(entry.finishedAt)}</span>

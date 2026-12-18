@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { paths } from '../navigation'
 import { CONSISTENCY_TARGET, STYLE_LIMITS } from '../analysis'
 import { domains, facets, type FacetId } from '../data/ipip-neo-120'
 import { domainText, facetText, facetTip } from '../data/interpretation'
@@ -61,7 +62,7 @@ function ClosingBand({ onStart }: { onStart: () => void }) {
         </div>
         <p className="mt-12 text-xs leading-relaxed text-navy-200">
           SPIなど特定の検査の問題や判定を再現したものではありません。
-          <Link to="/about" className="ml-1 underline hover:text-white">
+          <Link to={paths.about} className="ml-1 underline hover:text-white">
             この検査について
           </Link>
         </p>

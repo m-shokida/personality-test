@@ -50,7 +50,7 @@ npm run preview   # http://localhost:4173/
 ```
 
 - `npm run build` は、ふつうのビルドのあとにサーバー側の描画（SSR）用ビルドを作ります。それを使って、各ページの HTML を書き出します（[scripts/prerender.mjs](scripts/prerender.mjs)）。
-  - 書き出すページは `/`、`/history`、`/about`、`/privacy` です。
+  - 書き出すページは、[src/seo.ts](src/seo.ts) の `pages` にある `/`、`/examination`、`/result`、`/history`、`/about`、`/privacy` です。
   - 検索エンジンやリンクのプレビューは、JavaScript を動かさなくても中身とメタ情報を読めます。
   - それ以外のパス用に、トップページと同じ中身の `404.html` も書き出します。GitHub Pages は、存在しないパスにこれを返します。
   - 検索エンジン向けに `sitemap.xml` と `robots.txt` も書き出します。`sitemap.xml` に載せるのは、[src/seo.ts](src/seo.ts) の `pages` のうち `noindex` でないページです（履歴ページは、端末に保存した内容しか出さないので `noindex` にしています）。
@@ -78,11 +78,15 @@ src/
     interpretation.ts   結果の文面（見え方・注意点・伝え方・面接での話し方）
   scoring.ts            採点
   analysis.ts           レベルの判定、回答の一貫性、答え方のクセ
+  navigation.ts         各ページの URL（ここで1か所にまとめています）
+  attempt.ts            途中の検査の状態（終わったか、どこまで答えたか）
   progress.ts           途中の回答の保存（localStorage）
   history.ts            過去の結果の保存（localStorage、最大20回分）
   pages/
-    TestPage.tsx        トップ → 検査 → 結果の画面の切り替え
-    HistoryPage.tsx     途中の検査の再開と、過去の結果
+    TopPage.tsx         トップ（/）。はじめるときに、途中の検査があれば再開するか聞きます
+    ExaminationPage.tsx 検査（/examination）。再読み込みしても続きから再開します
+    ResultPage.tsx      結果（/result、過去の結果は /result?id=…）
+    HistoryPage.tsx     履歴（/history）。途中の検査の再開と、過去の結果
     AboutPage.tsx       この検査について
     PrivacyPage.tsx     プライバシーポリシー
   components/           画面の部品

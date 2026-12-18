@@ -1,6 +1,7 @@
-import { useState } from 'react'
-import { Link, NavLink, Outlet } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import type { FocusMode, LayoutContext } from '../focus'
+import { paths } from '../navigation'
 import { domains } from '../data/ipip-neo-120'
 import { domainTheme } from '../theme'
 
@@ -18,14 +19,20 @@ function Logo() {
 }
 
 const links = [
-  { to: '/', label: '検査' },
-  { to: '/history', label: '履歴' },
-  { to: '/about', label: 'この検査について' },
-  { to: '/privacy', label: 'プライバシーポリシー' },
+  { to: paths.top, label: '検査' },
+  { to: paths.history, label: '履歴' },
+  { to: paths.about, label: 'この検査について' },
+  { to: paths.privacy, label: 'プライバシーポリシー' },
 ]
 
 export default function Layout() {
   const [focus, setFocus] = useState<FocusMode | null>(null)
+
+  // Each page opens at the top, as a separate page would.
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [pathname])
 
   return (
     <div className="flex min-h-dvh flex-col bg-slate-50 text-slate-800">
@@ -45,7 +52,7 @@ export default function Layout() {
           </>
         ) : (
           <>
-            <Link to="/">
+            <Link to={paths.top}>
               <Logo />
             </Link>
             <nav className="hidden gap-6 text-sm text-slate-500 md:flex">

@@ -21,6 +21,19 @@ export const pages = {
     description:
       '性格検査の回答が採用担当にどう見えるかを、ビッグファイブにもとづく116問で確かめられる無料ツールです。回答の一貫性や答え方のクセもチェックできます。登録不要で使えます。',
   },
+  examination: {
+    path: '/examination',
+    title: `検査｜${SITE_NAME}`,
+    description: '性格検査の質問に答えるページです。',
+    // Shows only the questions, from what this browser saved: nothing for search engines.
+    noindex: true,
+  },
+  result: {
+    path: '/result',
+    title: `結果｜${SITE_NAME}`,
+    description: 'この端末で受けた性格検査の結果です。',
+    noindex: true,
+  },
   history: {
     path: '/history',
     title: `履歴｜${SITE_NAME}`,

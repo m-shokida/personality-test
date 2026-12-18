@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
+import { paths } from '../navigation'
 import {
   consistency,
   CONSISTENCY_TARGET,
@@ -518,7 +519,7 @@ export default function Result({ items, answers, viewing, history, onView, onBac
 
           <p className="text-xs leading-relaxed text-slate-400">
             質問は IPIP-NEO-120（Johnson, 2014）より。日本語訳は独自のもので、精度は検証されていません。見え方の解説は一般的な傾向にもとづく目安で、SPIなど特定の検査の判定を再現したものではありません。医学的な診断ではありません。
-            <Link to="/about" className="underline">
+            <Link to={paths.about} className="underline">
               詳しくはこちら
             </Link>
           </p>
