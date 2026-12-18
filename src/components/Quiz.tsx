@@ -1,11 +1,6 @@
 import type { Answer, Item } from '../data/ipip-neo-120'
 import type { Answers } from '../scoring'
-import Icon from './Icon'
 import QuestionCard from './QuestionCard'
-
-/** Shown for the first few questions only, while the way of answering is still forming. */
-const TIPS_UNTIL = 3
-const tips = ['ふだんの自分で答える', '考え込まずに答える', '「どちらともいえない」に逃げすぎない']
 
 interface Props {
   items: Item[]
@@ -57,17 +52,6 @@ export default function Quiz({ items, index, answers, onAnswer, onJump }: Props)
           style={{ width: `${(answeredCount / items.length) * 100}%` }}
         />
       </div>
-
-      {index < TIPS_UNTIL && (
-        <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-slate-600 sm:text-sm" aria-label="答えるときのコツ">
-          {tips.map((tip) => (
-            <li key={tip} className="flex items-center gap-1">
-              <Icon name="check" className="size-4 shrink-0 text-teal-600" />
-              {tip}
-            </li>
-          ))}
-        </ul>
-      )}
 
       <div className="mt-4 flex flex-1 flex-col sm:flex-none">
         <QuestionCard
