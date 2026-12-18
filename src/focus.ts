@@ -7,8 +7,14 @@ export interface FocusMode {
 
 export interface LayoutContext {
   setFocus: (focus: FocusMode | null) => void
+  /** Start the examination; asks first if an unfinished attempt is saved. */
+  startExamination: () => void
 }
 
 export function useFocusMode() {
   return useOutletContext<LayoutContext>().setFocus
+}
+
+export function useStartExamination() {
+  return useOutletContext<LayoutContext>().startExamination
 }

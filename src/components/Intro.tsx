@@ -61,7 +61,7 @@ function ClosingBand({ onStart }: { onStart: () => void }) {
         <p className="mt-12 text-xs leading-relaxed text-navy-200">
           ミエカタは、SPIなど特定の検査の問題や判定を再現したものではありません。
           <Link to={paths.about} className="ml-1 underline hover:text-white">
-            この検査について
+            ミエカタについて
           </Link>
         </p>
       </div>

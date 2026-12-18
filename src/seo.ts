@@ -43,7 +43,7 @@ export const pages = {
   },
   about: {
     path: '/about',
-    title: `この検査について｜${SITE_NAME}`,
+    title: `${SITE_NAME}について`,
     description:
       'ミエカタの目的、使っている質問（IPIP-NEO-120）、結果の読み方と注意点をまとめています。',
   },

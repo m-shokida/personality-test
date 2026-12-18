@@ -7,7 +7,7 @@ export default function AboutPage() {
   useDocumentTitle(pages.about.title)
   return (
     <>
-      <Article title="この検査について" lead="何のためのツールか、どんな質問を使っているのか、結果をどう読めばよいのかをまとめました。">
+      <Article title="ミエカタについて" lead="何のためのツールか、どんな質問を使っているのか、結果をどう読めばよいのかをまとめました。">
         <Section title="このツールの目的">
           <p>
             就職や転職の選考で受ける性格検査に備えるための練習ツールです。自分の回答が採用担当からどう見えやすいか、答えが食い違っていないか、目立つ答え方のクセがないかを、本番の前に確かめられます。

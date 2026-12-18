@@ -87,7 +87,7 @@ src/
     ExaminationPage.tsx 検査（/examination）。再読み込みしても続きから再開します
     ResultPage.tsx      結果（/result、過去の結果は /result?id=…）
     HistoryPage.tsx     履歴（/history）。途中の検査の再開と、過去の結果
-    AboutPage.tsx       この検査について
+    AboutPage.tsx       ミエカタについて
     PrivacyPage.tsx     プライバシーポリシー
   components/           画面の部品
   seo.ts                各ページのタイトルと説明文
