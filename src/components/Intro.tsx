@@ -31,7 +31,7 @@ function StartButton({ onStart }: { onStart: () => void }) {
   )
 }
 
-/** The closing call to action: why the result can be trusted, then the button. */
+/** The closing call to action: what the questions are based on, then the button. */
 function ClosingBand({ onStart }: { onStart: () => void }) {
   return (
     <section className={`${band} bg-navy-900 text-white`}>
@@ -41,16 +41,10 @@ function ClosingBand({ onStart }: { onStart: () => void }) {
             <h2 className="text-2xl leading-snug font-bold text-balance md:text-3xl">
               採用担当にどう見えるか、選考の前に確かめておきましょう。
             </h2>
-            <ul className="mt-5 space-y-2 text-sm text-navy-100 md:text-base">
-              <li className="flex gap-2">
-                <Icon name="book" className="mt-0.5 size-5 shrink-0 text-navy-200" />
-                <span>心理学の研究で使われている、公開の質問集（IPIP）をもとにしています。</span>
-              </li>
-              <li className="flex gap-2">
-                <Icon name="lock" className="mt-0.5 size-5 shrink-0 text-navy-200" />
-                <span>回答は端末の中だけで採点され、どこにも送信されません。</span>
-              </li>
-            </ul>
+            <p className="mt-5 flex gap-2 text-sm text-navy-100 md:text-base">
+              <Icon name="book" className="mt-0.5 size-5 shrink-0 text-navy-200" />
+              <span>心理学の研究で使われている、公開の質問集（IPIP）をもとにしています。</span>
+            </p>
           </div>
           <div className="mt-8 shrink-0 md:mt-0">
             <button
@@ -241,11 +235,8 @@ export default function Intro({ count, onStart }: Props) {
             <div className="mt-8">
               <StartButton onStart={onStart} />
             </div>
-            {/* Reassurance right under the button. */}
-            <p className="mt-5 flex items-center justify-center gap-1.5 text-sm text-slate-600">
-              <Icon name="pause" className="size-4 shrink-0 text-slate-500" />
-              無料・登録不要・全{count}問（約15分）・途中で休んでもOK
-            </p>
+            {/* What it costs, right under the button. */}
+            <p className="mt-5 text-sm text-slate-600">無料・登録不要・全{count}問（約15分）</p>
           </div>
         </div>
       </section>
