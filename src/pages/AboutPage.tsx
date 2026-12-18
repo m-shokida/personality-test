@@ -2,6 +2,7 @@ import { pages } from '../seo'
 import { useDocumentTitle } from '../useDocumentTitle'
 import { Article, ExternalLink, Section } from '../components/Article'
 import { domains } from '../data/ipip-neo-120'
+import aboutImage from '../assets/about-image.webp'
 
 export default function AboutPage() {
   useDocumentTitle(pages.about.title)
@@ -18,6 +19,18 @@ export default function AboutPage() {
         </Section>
 
         <Section title="何を測るか">
+          {/* Beside the text on wider screens, above it on phones. */}
+          <figure className="mx-auto w-48 md:float-right md:mb-2 md:ml-8 md:w-60">
+            <img
+              src={aboutImage}
+              alt="ビッグファイブの図が書かれたホワイトボードの前に立つ研究者のイメージ"
+              width={640}
+              height={853}
+              loading="lazy"
+              className="w-full rounded-2xl ring-1 ring-slate-200"
+            />
+            <figcaption className="mt-2 text-center text-xs text-slate-500">画像はイメージです</figcaption>
+          </figure>
           <p>
             心理学で広く使われている「ビッグファイブ（5因子モデル）」にもとづき、性格を5つの軸と、その下にある29の側面から見ます。
           </p>

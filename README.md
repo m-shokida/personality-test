@@ -90,6 +90,7 @@ src/
     AboutPage.tsx       ミエカタについて
     PrivacyPage.tsx     プライバシーポリシー
   components/           画面の部品
+  assets/               ページで使う画像（about-image.webp は「ミエカタについて」のイメージ画像）
   seo.ts                各ページのタイトルと説明文
   entry-server.tsx      ページの書き出し用の入口
 scripts/

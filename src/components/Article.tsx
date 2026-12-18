@@ -17,7 +17,7 @@ export function Section({ title, children }: { title: string; children: ReactNod
   return (
     <section>
       <h2 className="mb-3 border-l-4 border-slate-800 pl-3 text-lg font-bold">{title}</h2>
-      <div className="space-y-3 text-slate-700">{children}</div>
+      <div className="flow-root space-y-3 text-slate-700">{children}</div>
     </section>
   )
 }
