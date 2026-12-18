@@ -6,7 +6,7 @@ export default function PrivacyPage() {
   useDocumentTitle(pages.privacy.title)
   return (
     <>
-      <Article title="プライバシーポリシー" lead="あなたの回答は、この端末の外には送信されません。">
+      <Article title="プライバシーポリシー">
         <Section title="回答の取り扱い">
           <p>
             検査の回答と結果は、お使いの端末のブラウザの中だけで採点されます。回答や結果がサーバーに送信されることはなく、運営者が見ることもできません。

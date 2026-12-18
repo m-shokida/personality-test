@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react'
 
 // Shared typography for text pages such as About and Privacy.
-export function Article({ title, lead, children }: { title: string; lead?: string; children: ReactNode }) {
+export function Article({ title, children }: { title: string; children: ReactNode }) {
   return (
     <article className="mx-auto max-w-3xl animate-fade-in leading-relaxed">
       <div className="px-1 pt-2">
         <h1 className="text-2xl font-bold text-balance text-slate-900 md:text-3xl">{title}</h1>
-        {lead && <p className="mt-2 text-slate-600">{lead}</p>}
       </div>
       {/* One white card holds every section; the sections themselves have no frame. */}
       <div className="mt-6 space-y-10 rounded-3xl bg-white p-6 ring-1 ring-slate-200 md:p-10">{children}</div>
