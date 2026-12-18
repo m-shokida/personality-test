@@ -24,7 +24,7 @@ export default function TopPage() {
 
   return (
     <>
-      <Intro count={items.length} onStart={requestStart} />
+      <Intro onStart={requestStart} />
       {unfinished && (
         <ResumeDialog
           answered={answeredCount(unfinished.answers)}

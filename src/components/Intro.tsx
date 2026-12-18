@@ -7,8 +7,6 @@ import { domainText, facetText, facetTip } from '../data/interpretation'
 import Icon from './Icon'
 
 interface Props {
-  /** Number of questions. */
-  count: number
   /** The top page always starts a new attempt; resuming is done from the history page. */
   onStart: () => void
 }
@@ -220,7 +218,7 @@ const features: { label: string; title: string; more: string; screen: ReactNode 
   },
 ]
 
-export default function Intro({ count, onStart }: Props) {
+export default function Intro({ onStart }: Props) {
   return (
     // Bands run edge to edge and are told apart only by their background, so cancel the layout's padding.
     <div className="-mx-4 -my-6 animate-fade-in sm:-mx-6 md:-my-12">
@@ -237,7 +235,7 @@ export default function Intro({ count, onStart }: Props) {
               <StartButton onStart={onStart} />
             </div>
             {/* What it costs, right under the button. */}
-            <p className="mt-5 text-sm text-slate-600">無料・登録不要・全{count}問（約15分）</p>
+            <p className="mt-5 text-sm text-slate-600">無料・登録不要・約15分</p>
           </div>
         </div>
       </section>
