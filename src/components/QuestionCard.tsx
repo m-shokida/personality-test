@@ -126,7 +126,6 @@ export default function QuestionCard({ item, number, selected, onAnswer }: CardP
           })}
         </div>
         <p className="mt-4 h-5 text-center text-sm font-bold text-slate-600">{label ?? ''}</p>
-        <p className="mt-2 hidden text-center text-xs text-slate-400 md:block">キーボードの 1〜5 でも答えられます</p>
       </div>
     </div>
   )
